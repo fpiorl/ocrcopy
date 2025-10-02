@@ -1,0 +1,12 @@
+#!/bin/bash
+
+tmpdir=$(mktemp -d)
+trap "rm -rf \"$tmpdir\"" EXIT
+
+pushd ${tmpdir}
+
+import screen.png
+tesseract screen.png output
+xclip -sel clip < output.txt
+
+popd
