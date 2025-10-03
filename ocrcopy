@@ -1,5 +1,12 @@
 #!/bin/bash
 
+for cmd in tesseract xclip import; do
+    if ! command -v "$cmd" &> /dev/null; then
+        echo "error: $cmd is not installed."
+        exit 1
+    fi
+done
+
 tmpdir=$(mktemp -d)
 trap "rm -rf \"$tmpdir\"" EXIT
 
